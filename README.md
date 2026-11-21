@@ -1,2 +1,6 @@
-# Air-Quality-and-Weather-in-50-Indian-Cities-A-SQL-and-Python
-With this project, the aim is to analyze air quality and weather datasets to come up with answers and conclusions on various questions. The usage of SQL and Python data work libraries is planned.
+# User-events-analysis-for-e-commerce-products
+With this project, the aim is to study a user events dataset of an ecommerce company that has logged events like "view", "add to cart", etc. and derive findings by performing analysis using SQL. 
+
+<b>Note:</b> The dataset used in this work is synthetic. The work aims to demonstrate usable analysis method, not real consumer behavior of some real company. 
+<br>
+More considerations for the work can be done in future.
