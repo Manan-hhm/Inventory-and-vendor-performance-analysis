@@ -1,4 +1,4 @@
-# User-events-analysis-for-e-commerce-products
+# Inventory and Vendor performance analysis
 With this project, the aim is to study a six-table dataset and derive several findings for assessing Inventory levels and analyzing vendor performance and provide suggestions if suitable.
 
 The dataset used is a case study dataset and was taken from:
