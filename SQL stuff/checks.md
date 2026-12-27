@@ -39,5 +39,24 @@ JOIN po_lines l <br>
   ON l.vendorNumber = ip.vendorNumber <br>
  AND l.poNumber     = ip.poNumber;<br><br>
 
-This query shows out that 4207 records are fair to both tables but further iterative attempts at checks led to the conclusion that the remaining 1336 records of the invoicePurchase table are conflicting, unresolved and not suitable for the cases when invoice table is used. <br>
+This query shows out that 4207 records are fair to both tables but further iterative attempts at checks led to the conclusion that the remaining 1336 records of the invoicePurchase table are conflicting, unresolved and not suitable for the cases when invoice table is used. <br><br><br>
 
+Further checks made are listed below: <br> <br>
+1. Checking nulls in key sales columns: <br>
+SELECT SUM(salesQuantity IS NULL), SUM(salesDollars IS NULL), <br>
+       SUM(salesDate IS NULL), SUM(brand IS NULL), SUM(vendorNo IS NULL) <br>
+FROM sales;<br><b>Result: </b>No NULLs in these columns <br><br>
+2. Checking ranges and date coverage in sales:<br>
+SELECT MIN(salesDate), MAX(salesDate), MIN(salesQuantity), MAX(salesQuantity), <br> 
+       MIN(salesPrice), MAX(salesPrice) FROM sales; <br> <b>Result: </b> Sales span 2016-01-01 through 2016-12-31 <br><br>
+3. Checking date ranges and illogical values in purchases:<br>
+   SELECT MIN(poDate), MAX(poDate), SUM(quantity <= 0), SUM(dollars <= 0), <br>
+       SUM(receivingDate < poDate), SUM(payDate < invoiceDate) <br>
+FROM purchases; <br> <b>Result: </b>Dates span 2015-12-20 through 2016-12-23. 153 records with dollars = 0 (not <0) <br><br>
+4. Checking if brand + size makes a unique combnation for product prices table: <br> 
+   SELECT brand, size, COUNT( *) FROM productprices <br>
+GROUP BY brand, size HAVING COUNT( *) > 1 LIMIT 10; <br> <b> Result: </b>No duplicates. All brand+size combinations are unique. <br><br>
+5. Checking if there are any sales brand missing from the product table:<br>
+SELECT COUNT(*) FROM (SELECT DISTINCT brand FROM sales) s <br>
+LEFT JOIN (SELECT DISTINCT brand FROM productprices) p ON p.brand = s.brand <br>
+WHERE p.brand IS NULL; <br> <b>Result: </b> No such brands <br><br>
