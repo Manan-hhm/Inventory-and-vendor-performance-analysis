@@ -61,4 +61,6 @@ SELECT COUNT(*) FROM (SELECT DISTINCT brand FROM sales) s <br>
 LEFT JOIN (SELECT DISTINCT brand FROM productprices) p ON p.brand = s.brand <br>
 WHERE p.brand IS NULL; <br> <b>Result: </b> No such brands <br><br>
 
-Some inconsistencies were found in productprices table's 'size' column which caused a significant drop in join capabilities with sales based on brand and size. After normalising size formats in productprices (e.g. 3000mL → 3L), unmatched sales pairs fell from 38% to 0.08% of sales dollars contribution (35 pairs); the remainder are pack-notation or unit variants and are excluded from product-table joins. 
+Some inconsistencies were found in productprices table's 'size' column which caused a significant drop in join capabilities with sales based on brand and size. After normalising size formats in productprices (e.g. 3000mL → 3L), unmatched sales pairs fell from 38% to 0.08% of sales dollars contribution (35 pairs); the remainder are pack-notation or unit variants and are excluded from product-table joins. <br><br>
+Some sales pairs with no matching purchase pairs were found where brands never purchased in the purchases window (from 2015-12-20) but do appear in the beginv table.<br>So, these were sold from opening stock. <br><br> 
+<b>Note: </b>Some format inconsistencies still remain in size columns across tables, but checks showed that their contribution to total dollars is barely around 0.08%. So, they were not interfered with. <br><br>
