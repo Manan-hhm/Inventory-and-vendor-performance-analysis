@@ -60,3 +60,5 @@ GROUP BY brand, size HAVING COUNT( *) > 1 LIMIT 10; <br> <b> Result: </b>No dupl
 SELECT COUNT(*) FROM (SELECT DISTINCT brand FROM sales) s <br>
 LEFT JOIN (SELECT DISTINCT brand FROM productprices) p ON p.brand = s.brand <br>
 WHERE p.brand IS NULL; <br> <b>Result: </b> No such brands <br><br>
+
+Some inconsistencies were found in productprices table's 'size' column which caused a significant drop in join capabilities with sales based on brand and size. After normalising size formats in productprices (e.g. 3000mL → 3L), unmatched sales pairs fell from 38% to 0.08% of sales dollars contribution (35 pairs); the remainder are pack-notation or unit variants and are excluded from product-table joins. 
