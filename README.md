@@ -31,3 +31,11 @@ salesQuantity × salesPrice = salesDollars on every row; sales cover 2016-01-01 
 These are the key notes of validation phase. More details can be found in <a href = "https://github.com/Manan-hhm/Inventory-and-vendor-performance-analysis/blob/b7f0a27e529dc13935b489ee08b553c236026274/SQL%20stuff/checks.md"> checks.md </a>
 
 </ul>
+
+<h2>Analysis</h2>
+Analysis on data using SQL will be performed to answer the following questions:
+<ol>
+  <li>Which vendors account for the most purchase spend, and what share of the total?</li>
+  <li>Which brands have the best and worst margins?</li>
+  <li>Monthly sales trend, month-over-month change, seasonality</li>
+</ol>
