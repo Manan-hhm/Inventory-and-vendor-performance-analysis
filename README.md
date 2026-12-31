@@ -32,10 +32,11 @@ These are the key notes of validation phase. More details can be found in <a hre
 
 </ul>
 
-<h2>Analysis</h2>
-Analysis on data using SQL will be performed to answer the following questions:
+<h2>Analysis insights</h2>
+This section includes findings made from the dataset using SQL for solving various defined questions:
 <ol>
-  <li>Which vendors account for the most purchase spend, and what share of the total?</li>
+  <li><b>Q:</b> Which vendors account for the most purchase spend, and what share of the total? <br>
+      <b>Insight: </b> 17 of 126 vendors account for more than 80% of $321.9M in 2016 purchase spend, with 'Diageo North America Inc.' alone representing 15.83%. </li>
   <li>Which brands have the best and worst margins?</li>
   <li>Monthly sales trend, month-over-month change, seasonality</li>
 </ol>
