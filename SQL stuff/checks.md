@@ -66,13 +66,5 @@ Some sales pairs with no matching purchase pairs were found where brands never p
 <b>Note: </b>Some format inconsistencies still remain in size columns across tables, but checks showed that their contribution to total dollars is barely around 0.08%. So, they were not interfered with. <br><br>
 
 
-<h2> Findings during analysis </h2>
-<h4>Q1</h4>
-<ul>
-       <li>Three vendor numbers carried multiple name spellings (due to trailing space, a 2016 rename, a legal-form change). <br> 
-              A trimming query was applied for the whole table to trim any names with trailing spaces. <br>
-              To preserve data and history, vendor names in purchase table (except trailing space records) were not interfered with. Instead, a new table vendordim was created for lookup.<br>
-              For this particular question, the analysis keys on vendorNumber, with the vendordim lookup table (newly created) giving the most frequently used name of the vendor.</li>
-       <li>Another interesting finding (assumption-based, not proof-based) was that some companies (with different vendorNumber + vendorName pairs) of the top 20 vendors might have the same parent, based on their name's first word. (no more ways to expand the finding were tested). This doesn't affect vedorNumber based results (like Q1) but for supplier-level views, the two parent groups would be affected with DIAGEO group maintaining 1st spot with a slightly higher share and SAZERAC group climbing from rank 11 to rank 8. These groups were recorded in a new table vendorgroup. </li>
-</ul>
+
 
