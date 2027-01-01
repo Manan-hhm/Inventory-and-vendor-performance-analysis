@@ -35,8 +35,8 @@ These are the key notes of validation phase. More details can be found in <a hre
 <h2>Analysis insights</h2>
 This section includes findings made from the dataset using SQL for solving various defined questions:
 <ol>
-  <li><b>Q:</b> Which vendors account for the most purchase spend, and what share of the total? <br>
-      <b>Insight: </b> 17 of 126 vendors account for more than 80% of $321.9M in 2016 purchase spend, with 'Diageo North America Inc.' alone representing 15.83%. </li>
-  <li>Which brands have the best and worst margins?</li>
+  <li><b>Question:</b> Which vendors account for the most purchase spend, and what share of the total? <br>
+      <b>Insight: </b> 17 of 126 vendors account for more than 80% of $321.9M in 2016 purchase spend, with 'Diageo North America Inc.' alone representing 15.83%. <br>
+ Pareto chart (made using MS Excel) link for this query : <a href="https://github.com/Manan-hhm/Inventory-and-vendor-performance-analysis/blob/main/images/paretoVendorSpend.png" > Pareto_Vendor_Spend </a> </li>
   <li>Monthly sales trend, month-over-month change, seasonality</li>
 </ol>
